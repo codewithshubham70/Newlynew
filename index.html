@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website">
+  <title>Your Name | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-light: #1f2937;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.15);
+      --max-width: 1100px;
+    }* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(92%, var(--max-width));
+  margin: auto;
+}
+
+header {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: var(--accent-2);
+  filter: blur(140px);
+  opacity: 0.18;
+  top: 10%;
+  right: 5%;
+  pointer-events: none;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(11, 17, 32, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  min-height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  transition: 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.hero {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  gap: 4rem;
+  align-items: center;
+  padding-top: 70px;
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem, 7vw, 5.5rem);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.04em;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.15rem;
+  max-width: 650px;
+  margin-bottom: 2rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.8rem 1.3rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: 0.2s;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #07111d;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.photo {
+  width: min(300px, 80vw);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem;
+  box-shadow: 0 0 60px rgba(56, 189, 248, 0.12);
+}
+
+section {
+  padding: 100px 0;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-title span {
+  color: var(--accent);
+}
+
+.about-text {
+  max-width: 800px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.skill,
+.project,
+.experience-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: 0.25s;
+}
+
+.skill:hover,
+.project:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.skill h3,
+.project h3 {
+  margin-bottom: 0.5rem;
+}
+
+.skill p,
+.project p,
+.experience-item p {
+  color: var(--muted);
+}
+
+.experience {
+  max-width: 850px;
+}
+
+.experience-item {
+  margin-bottom: 1rem;
+}
+
+.experience-item .date {
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.project-links a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.contact-box {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.08),
+    rgba(129, 140, 248, 0.08)
+  );
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 0.7rem auto 1.5rem;
+  max-width: 650px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.contact-links a {
+  color: var(--accent);
+}
+
+footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .photo {
+    width: 220px;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  section {
+    padding: 75px 0;
+  }
+}
+
+  </style>
+</head><body>  <nav>
+    <div class="container nav-inner">
+      <a href="#home" class="logo">YourName.</a><ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+  </nav>  <header id="home">
+    <div class="container hero"><div>
+    <p style="color: var(--accent); font-weight: 700; margin-bottom: 0.7rem;">
+      HELLO, I'M
+    </p>
+
+    <h1>Your <span>Name</span></h1>
+
+    <p>
+      <!-- Replace this with your resume summary -->
+      Engineering student and aspiring technology professional passionate
+      about software, AI, data, and building practical projects.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-secondary">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="photo">
+    <!-- Replace this placeholder with your photo -->
+    <span>YOUR<br>PHOTO</span>
+  </div>
+
+</div>
+
+  </header>  <main><section id="about">
+  <div class="container">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <p class="about-text">
+      <!-- Replace with the About/Summary section from your resume -->
+      I am a motivated student interested in technology, programming,
+      artificial intelligence, data analytics, and problem solving.
+      I enjoy learning new technologies and turning what I learn into
+      useful projects.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+      <div class="skill">
+        <h3>Programming</h3>
+        <p>Python, HTML, CSS, JavaScript</p>
+      </div>
+
+      <div class="skill">
+        <h3>Data & AI</h3>
+        <p>Data Analytics, SQL, Generative AI, Prompt Engineering</p>
+      </div>
+
+      <div class="skill">
+        <h3>Tools</h3>
+        <p>Git, GitHub, VS Code, Microsoft & Google tools</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title">Experience</h2>
+
+    <div class="experience">
+
+      <div class="experience-item">
+        <div class="date">2026 — PRESENT</div>
+        <h3>Engineering Student</h3>
+        <p>
+          <!-- Replace with your actual education/experience details -->
+          Studying engineering while developing programming,
+          problem-solving, and technology skills.
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <div class="date">ADD DATE</div>
+        <h3>Experience / Internship Title</h3>
+        <p>
+          <!-- Replace with actual experience from your resume -->
+          Add your internship, work experience, responsibilities,
+          achievements, or extracurricular experience here.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+
+    <div class="projects-grid">
+
+      <article class="project">
+        <h3>Project One</h3>
+        <p>
+          Short description of your project, the problem it solves,
+          and the technologies you used.
+        </p>
+
+        <div class="project-links">
+          <!-- Replace # with your actual links -->
+          <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>Project Two</h3>
+        <p>
+          Short description of your second project and its key
+          features or achievements.
+        </p>
+
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>Project Three</h3>
+        <p>
+          Short description of another project, including the tools
+          and technologies used.
+        </p>
+
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2>Let's Connect</h2>
+
+      <p>
+        I'm open to learning opportunities, internships, projects,
+        and meaningful conversations about technology.
+      </p>
+
+      <div class="contact-links">
+        <!-- Replace placeholders with your actual links -->
+        <a href="mailto:your.email@example.com">Email</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+        <a href="#" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="container">
+      © 2026 Your Name. All rights reserved.
+    </div>
+  </footer></body>
+</html>
